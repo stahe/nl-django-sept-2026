@@ -1,0 +1,1824 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Stapsgewijze inleiding tot het webframework [Django]">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-django-sept-2026/de-levenscyclus-van-een-verzoek.html">
+      
+      
+        <link rel="prev" href="gegevensscopes.html">
+      
+      
+        <link rel="next" href="authenticatie-en-autorisatie.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>7. De levenscyclus van een verzoek - Stapsgewijze inleiding tot het webframework [Django]</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Stapsgewijze inleiding tot het webframework [Django]";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7-de-levenscyclus-van-een-verzoek" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Stapsgewijze inleiding tot het webframework [Django]" class="md-header__button md-logo" aria-label="Stapsgewijze inleiding tot het webframework [Django]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Stapsgewijze inleiding tot het webframework [Django]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. De levenscyclus van een verzoek
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-django-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Stapsgewijze inleiding tot het webframework [Django]" class="md-nav__button md-logo" aria-label="Stapsgewijze inleiding tot het webframework [Django]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Stapsgewijze inleiding tot het webframework [Django]
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-django-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="views-routing-responses.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Views, routing, responses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="het-model-van-de-view.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Het model van de view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="templates-en-formulieren.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Templates en formulieren
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internationalisering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Internationalisering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gegevensscopes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Gegevensscopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. De levenscyclus van een verzoek
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="de-levenscyclus-van-een-verzoek.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. De levenscyclus van een verzoek
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71-voorbeeld-24-de-stappen-bij-de-verwerking-van-een-verzoek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Voorbeeld 24: de stappen bij de verwerking van een verzoek
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.1. Voorbeeld 24: de stappen bij de verwerking van een verzoek">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#711-de-configuratie-configsettingspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.1. De configuratie: config/settings.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#712-voor-en-na-al-het-andere-de-signalen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.2. Vóór en na al het andere: de signalen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#713-voor-en-na-de-view-de-logger-middleware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.3. Vóór en na de view: de Logger-middleware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#714-routing-calcconverterspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.4. Routing: calc/converters.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#715-na-de-routing-de-middleware-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.5. Na de routing: de middleware „Block”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#716-voor-de-view-de-timer-middleware-en-de-decorator-timed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.6. Vóór de view: de Timer-middleware en de decorator @timed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#717-de-view-calcviewspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.7. De view: calc/views.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#718-foutafhandeling-de-middleware-errorpage-en-de-foutviews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.8. Foutafhandeling: de middleware ErrorPage en de foutviews
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#719-uitvoering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1.9. Uitvoering
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="authenticatie-en-autorisatie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Authenticatie en autorisatie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gelaagde-architectuur-en-gegevenstoegang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Gelaagde architectuur en gegevenstoegang
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tussentijdse-conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Tussentijdse conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="casus-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Casus: de applicatie RdvMedecins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bijlagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Bijlagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="7-de-levenscyclus-van-een-verzoek">7. <span style="color: #2e74b5">De levenscyclus van een verzoek</span></h1>
+<p>Tussen de komst van een verzoek en het verzenden van het antwoord doorloopt <em>[Django]</em> meerdere stappen en kan de applicatie bij elke stap ingrijpen. Verschillende van deze ingrijppunten hebben we al ontmoet: de middlewarecomponenten en hun methode <strong><em>[__call__]</em></strong> (voorbeelden 03, 12, 16, 23), hun methoden <strong><em>[process_exception]</em></strong> (voorbeelden 08 en 12) en <strong><em>[process_view]</em></strong> (voorbeeld 21) en de routeconverters (voorbeeld 12). Dit hoofdstuk combineert ze in één voorbeeld, dat bij elke stap een bericht in de console toont, zodat de volgorde kan worden waargenomen:</p>
+<ul>
+<li>
+<ol>
+<li>het signaal <strong><em>[request_started]</em></strong>: het verzoek is zojuist binnengekomen. Een signaal is een melding, op een bepaald moment uitgezonden door <em>[Django]</em>, die functies van de applicatie, de receivers, kunnen ontvangen. Ze kunnen niet op het verzoek ingrijpen: ze worden alleen op de hoogte gesteld;</li>
+</ol>
+</li>
+<li>
+<ol>
+<li>de methode <strong><em>[__call__]</em></strong> van de middlewarecomponenten, vóór de aanroep van <strong><em>[get_response]</em></strong>: de middlewarecomponenten worden verwerkt in de volgorde die de configuratie <strong><em>[MIDDLEWARE]</em></strong> aangeeft. De routing heeft nog niet plaatsgevonden: een middlewarecomponent weet nog niet welke view het verzoek zal afhandelen. Ze kan ook zelf antwoorden, zonder de rest van de keten aan te roepen: in dat geval worden noch de volgende middlewarecomponenten, noch de view aangeroepen;</li>
+</ol>
+</li>
+<li>
+<ol>
+<li>de routing: nadat alle middlewarecomponenten zijn verwerkt, zoekt <em>[Django]</em> de route die overeenkomt met het gevraagde pad (voorbeeld 02); de converters voor routeparameters (voorbeeld 12) worden op dit moment aangeroepen. Als geen enkele route overeenkomt, wordt een uitzondering <strong><em>[Http404]</em></strong> (404) gegenereerd;</li>
+</ol>
+</li>
+<li>3 en 4. de methode <strong><em>[process_view]</em></strong> van de middlewarecomponenten, in de opgegeven volgorde: de view is gekozen maar nog niet aangeroepen. Een middlewarecomponent kent dan de view en de parameters ervan; ze kan het proces laten doorgaan (<strong><em>[None]</em></strong> teruggeven), namens de view antwoorden of een uitzondering genereren;</li>
+<li>
+<ol>
+<li>de view en de template die ze genereert;</li>
+</ol>
+</li>
+<li>x. de middlewaremethode <strong><em>[process_exception]</em></strong> , als de view een uitzondering heeft gegenereerd, in omgekeerde volgorde van de configuratie. De eerste die een antwoord levert, stopt het zoeken. Levert geen enkele een antwoord, dan genereert <em>[Django]</em> zelf het foutantwoord: de gedetailleerde pagina ervan in de debugmodus, of de foutpagina van de applicatie, geleverd door de views <strong><em>[handler400]</em></strong>, <strong><em>[handler403]</em></strong>, <strong><em>[handler404],</em></strong> en <strong><em>[handler500]</em></strong> (zie hieronder). Een uitzondering die elders wordt gegenereerd (in de <strong><em>[__call__]</em></strong> of <strong><em>[process_view]</em></strong> van een middlewarecomponent, of in de routing) gaat niet door <strong><em>[process_exception]</em></strong>: <em>[Django]</em> zet ze om in een foutantwoord bij het verlaten van de betreffende middleware;</li>
+<li>6 en 7. de methode <strong><em>[__call__]</em></strong> van de middlewarecomponenten, na de aanroep van <strong><em>[get_response]</em></strong>, in omgekeerde volgorde van de configuratie: het antwoord is gereed en elke middlewarecomponent kan het wijzigen (een header of een cookie toevoegen);</li>
+<li>
+<ol>
+<li>het signaal <strong><em>[request_finished]</em></strong>, verzonden nadat het antwoord naar de browser is verzonden. Receivers kunnen het antwoord niet meer wijzigen: ze dienen voor taken die kunnen wachten (zoals het sluiten van databaseverbindingen, wat <em>[Django]</em> zelf doet), zonder dat de gebruiker hoeft te wachten.</li>
+</ol>
+</li>
+</ul>
+<p>Dit komt overeen met de filters van <em>[Java]</em> en de interceptors van <em>[Spring MVC]</em>, de actiefilters van <em>[ASP.NET Core MVC]</em>, de functies <strong><em>[before_request]</em></strong> / <strong><em>[after_request]</em></strong> van <em>[Flask]</em> , de middleware in <em>[Laravel]</em> en de gebeurtenislisteners in <em>[Symfony]</em>. Het verschil met deze zit in de structuur: een middlewarecomponent omhult de rest van de verwerking (ze roept <strong><em>[get_response]</em></strong> aan en ziet dus het verzoek ervoor en het antwoord erna, binnen dezelfde code, zoals de matroesjka&#x27;s in voorbeeld 03), terwijl een gebeurtenislistener op een gebeurtenis reageert en u naar twee gebeurtenissen moet luisteren, één vóór en één na de actie, om in te grijpen. De volgorde van de middlewarecomponenten volgt overigens de lijst in de configuratie <strong><em>[MIDDLEWARE]</em></strong> en geen numerieke volgorde: dit is gemakkelijker te lezen, maar u moet de volgordebeperkingen voor middlewarecomponenten in <em>[Django]</em> kennen (bijvoorbeeld de sessie vóór de authenticatie; zoals vermeld in de documentatie van <em>[Django]</em>).</p>
+<h2 id="71-voorbeeld-24-de-stappen-bij-de-verwerking-van-een-verzoek">7.1. <span style="color: #2e74b5">Voorbeeld 24: de stappen bij de verwerking van een verzoek</span></h2>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#__codelineno-0-21">21</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>24-lifecycle/
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>├── calc/
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>│   ├── __init__.py
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>│   ├── apps.py
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>│   ├── converters.py
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>│   ├── errors.py
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>│   ├── logger.py
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>│   ├── middleware.py
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>│   ├── signals.py
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>│   ├── timer.py
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a>│   └── views.py
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a>├── config/
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a>│   ├── settings.py
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a>│   ├── urls.py
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a>│   └── ...
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a>├── templates/
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a>│   ├── calc/
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a>│   │   └── result.html
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a>│   ├── error.html
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a>│   └── layout.html
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a>└── manage.py
+</code></pre></div></td></tr></table></div>
+<p>De applicatie heeft maar één view, die het kwadraat van een geheel getal berekent: <strong><em>[/square/7]</em></strong>. Afhankelijk van de URL slaagt ze of mislukt ze op verschillende manieren. De berichten worden door een kleine functie naar de serverconsole geschreven:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span>
+<span class="normal"><a href="#__codelineno-1-6">6</a></span>
+<span class="normal"><a href="#__codelineno-1-7">7</a></span>
+<span class="normal"><a href="#__codelineno-1-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1"># calc/logger.py: een bericht in de console van de ontwikkelserver</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a>    <span class="c1"># stderr: de foutuitvoer, door de console getoond zoals de berichten van Django</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Standaard schrijft <strong><em>[print]</em></strong> naar de standaarduitvoer; de parameter <strong><em>[file=sys.stderr]</em></strong> stuurt het naar de foutuitvoer, waarnaar ook <em>[Django]</em> zijn eigen berichten schrijft: beide worden dus weergegeven in de volgorde waarin ze worden gegenereerd. (Een echte applicatie zou de module <strong><em>[logging]</em></strong> van <em>[Python]</em> gebruiken, die <em>[Django]</em> configureert via de instelling <strong><em>[LOGGING]</em></strong>: de casus doet dit.)</p>
+<h3 id="711-de-configuratie-configsettingspy">7.1.1. <span style="color: #1f4d78">De configuratie: config/settings.py</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span>
+<span class="normal"><a href="#__codelineno-2-17">17</a></span>
+<span class="normal"><a href="#__codelineno-2-18">18</a></span>
+<span class="normal"><a href="#__codelineno-2-19">19</a></span>
+<span class="normal"><a href="#__codelineno-2-20">20</a></span>
+<span class="normal"><a href="#__codelineno-2-21">21</a></span>
+<span class="normal"><a href="#__codelineno-2-22">22</a></span>
+<span class="normal"><a href="#__codelineno-2-23">23</a></span>
+<span class="normal"><a href="#__codelineno-2-24">24</a></span>
+<span class="normal"><a href="#__codelineno-2-25">25</a></span>
+<span class="normal"><a href="#__codelineno-2-26">26</a></span>
+<span class="normal"><a href="#__codelineno-2-27">27</a></span>
+<span class="normal"><a href="#__codelineno-2-28">28</a></span>
+<span class="normal"><a href="#__codelineno-2-29">29</a></span>
+<span class="normal"><a href="#__codelineno-2-30">30</a></span>
+<span class="normal"><a href="#__codelineno-2-31">31</a></span>
+<span class="normal"><a href="#__codelineno-2-32">32</a></span>
+<span class="normal"><a href="#__codelineno-2-33">33</a></span>
+<span class="normal"><a href="#__codelineno-2-34">34</a></span>
+<span class="normal"><a href="#__codelineno-2-35">35</a></span>
+<span class="normal"><a href="#__codelineno-2-36">36</a></span>
+<span class="normal"><a href="#__codelineno-2-37">37</a></span>
+<span class="normal"><a href="#__codelineno-2-38">38</a></span>
+<span class="normal"><a href="#__codelineno-2-39">39</a></span>
+<span class="normal"><a href="#__codelineno-2-40">40</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c1"># config/settings.py: de configuratie van voorbeeld 24</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="n">BASE_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="n">DEBUG</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="n">SECRET_KEY</span> <span class="o">=</span> <span class="s2">"django-insecure-1lvp12eazqudzob^%kot4e29)o)jyuph+fvt_dse*lus--6^s^"</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="c1"># de geaccepteerde hostnamen: essentieel zodra DEBUG False is</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="n">ALLOWED_HOSTS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="s2">"127.0.0.1"</span><span class="p">]</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="n">LANGUAGE_CODE</span> <span class="o">=</span> <span class="s2">"en"</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a><span class="n">TIME_ZONE</span> <span class="o">=</span> <span class="s2">"Europe/Paris"</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="n">ROOT_URLCONF</span> <span class="o">=</span> <span class="s2">"config.urls"</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a><span class="n">WSGI_APPLICATION</span> <span class="o">=</span> <span class="s2">"config.wsgi.application"</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a><span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a>    <span class="s2">"django.contrib.staticfiles"</span><span class="p">,</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a>    <span class="c1"># de applicatie calc: de configuratie ervan (calc/apps.py) verbindt onze</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18"></a>    <span class="c1"># signaalontvangers bij het opstarten</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19"></a>    <span class="s2">"calc"</span><span class="p">,</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20"></a><span class="p">]</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22"></a><span class="c1"># de volgorde van de middlewares: elke middleware OMSLUIT de volgende</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23"></a><span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24"></a>    <span class="s2">"calc.middleware.Logger"</span><span class="p">,</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25"></a>    <span class="s2">"calc.middleware.Block"</span><span class="p">,</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26"></a>    <span class="s2">"calc.middleware.Timer"</span><span class="p">,</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27"></a>    <span class="s2">"calc.middleware.ErrorPage"</span><span class="p">,</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28"></a><span class="p">]</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29"></a>
+<a id="__codelineno-2-30" name="__codelineno-2-30"></a><span class="n">TEMPLATES</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31"></a>    <span class="p">{</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32"></a>        <span class="s2">"BACKEND"</span><span class="p">:</span> <span class="s2">"django.template.backends.django.DjangoTemplates"</span><span class="p">,</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33"></a>        <span class="s2">"DIRS"</span><span class="p">:</span> <span class="p">[</span><span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">"templates"</span><span class="p">],</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34"></a>    <span class="p">},</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35"></a><span class="p">]</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36"></a>
+<a id="__codelineno-2-37" name="__codelineno-2-37"></a><span class="n">STATIC_URL</span> <span class="o">=</span> <span class="s2">"static/"</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38"></a><span class="n">STATICFILES_DIRS</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39"></a>    <span class="n">BASE_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"common"</span> <span class="o">/</span> <span class="s2">"static"</span><span class="p">,</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40"></a><span class="p">]</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regel 9: <strong><em>[ALLOWED_HOSTS]</em></strong> is ingevuld zodat het voorbeeld in productie kan worden uitgerold (<strong><em>[DEBUG = False]</em></strong>) en de foutpagina&#x27;s van de applicatie kunnen worden bekeken (zie hieronder);</li>
+<li>regels 23–28: vier middlewarecomponenten, in de volgorde waarin het verzoek ze doorloopt.</li>
+</ul>
+<h3 id="712-voor-en-na-al-het-andere-de-signalen">7.1.2. <span style="color: #1f4d78">Vóór en na al het andere: de signalen</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span>
+<span class="normal"><a href="#__codelineno-3-21">21</a></span>
+<span class="normal"><a href="#__codelineno-3-22">22</a></span>
+<span class="normal"><a href="#__codelineno-3-23">23</a></span>
+<span class="normal"><a href="#__codelineno-3-24">24</a></span>
+<span class="normal"><a href="#__codelineno-3-25">25</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c1"># calc/signals.py: twee SIGNALEN van Django, uitgezonden aan het begin en aan het einde van elk verzoek</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">request_finished</span><span class="p">,</span> <span class="n">request_started</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">receiver</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">timer</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.logger</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="c1"># @receiver: de functie wordt bij elke uitzending van het signaal request_started aangeroepen,</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="c1"># vóór alle middlewares</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="nd">@receiver</span><span class="p">(</span><span class="n">request_started</span><span class="p">)</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">environ</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a>    <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--- </span><span class="si">{</span><span class="n">environ</span><span class="p">[</span><span class="s1">'REQUEST_METHOD'</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">environ</span><span class="p">[</span><span class="s1">'PATH_INFO'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a>    <span class="n">log</span><span class="p">(</span><span class="s2">"0. signal request_started"</span><span class="p">)</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a>
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a>
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="c1"># request_finished: helemaal aan het einde, NADAT het antwoord naar de browser is verstuurd; we</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a><span class="c1"># kunnen het antwoord niet meer wijzigen</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a><span class="nd">@receiver</span><span class="p">(</span><span class="n">request_finished</span><span class="p">)</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a><span class="k">def</span><span class="w"> </span><span class="nf">finish</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22"></a>    <span class="n">duration</span> <span class="o">=</span> <span class="n">timer</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23"></a>    <span class="c1"># de meting is niet gestart als de view niet is bereikt</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24"></a>    <span class="k">if</span> <span class="n">duration</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25"></a>        <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s2">"8. signal request_finished (end, </span><span class="si">{</span><span class="n">duration</span><span class="si">}</span><span class="s2"> ms)"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regel 3: de twee signalen van <em>[Django]</em> die elk verzoek omlijsten;</li>
+<li>regels 12–15: de decorator <strong><em>[@receiver]</em></strong> koppelt de functie [start] aan het signaal <strong><em>[request_started]</em></strong>: ze wordt aangeroepen telkens wanneer het signaal wordt uitgezonden. Een receiver ontvangt de zender van het signaal (<strong><em>[sender]</em></strong>), gevolgd door benoemde parameters die specifiek zijn voor elk signaal; <strong><em>[**kwargs]</em></strong> verzamelt de parameters die niet bij naam worden genoemd, zoals de documentatie van <em>[Django]</em> vereist (een signaal kan in een toekomstige versie nieuwe parameters krijgen). <strong><em>[request_started]</em></strong> levert <strong><em>[environ]</em></strong>, het WSGI-woordenboek van het verzoek (voorbeeld 01): het object <strong><em>[HttpRequest]</em></strong> bestaat nog niet. De receiver toont de methode en het pad, gevolgd door bericht nr. 0;</li>
+<li>regels 20–25: bericht nr. 8, wanneer alles klaar is, met de duur die door de timer is gemeten (zie hieronder), als de meting is gestart.</li>
+</ul>
+<p><em>[Django]</em> verzendt nog andere signalen: vóór en na het opslaan van een model van de ORM (<strong><em>[pre_save]</em></strong>, <strong><em>[post_save]</em></strong>), wanneer een gebruiker inlogt (<strong><em>[user_logged_in]</em></strong>)... en de applicatie kan er eigen definiëren. Een receiver moet worden geregistreerd wanneer de applicatie start, vóór het eerste verzoek. De daarvoor bestemde plek is de configuratie van de applicatie:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="c1"># calc/apps.py: de CONFIGURATIE van de applicatie calc</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.apps</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppConfig</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">CalcConfig</span><span class="p">(</span><span class="n">AppConfig</span><span class="p">):</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">"calc"</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>    <span class="c1"># ready: Django roept dit eenmalig aan bij het opstarten, wanneer alle applicaties</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a>    <span class="c1"># zijn geladen. Hier worden de signaalontvangers verbonden</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">signals</span>  <span class="c1"># noqa: F401 (de import is voldoende om ze te koppelen)</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regels 6–7: de configuratie van een applicatie is een klasse die erft van <strong><em>[AppConfig]</em></strong>, conventioneel opgenomen in de module <strong><em>[apps.py]</em></strong> van de applicatie, en die <em>[Django]</em> zelf opspoort. <strong><em>[name]</em></strong> is de naam van het pakket van de applicatie. Hier geeft u de applicatie ook een voor mensen leesbare naam (<strong><em>[verbose_name]</em></strong>);</li>
+<li>regels 11–12: <em>[Django]</em> roept de methode <strong><em>[ready]</em></strong> eenmaal aan bij het opstarten, wanneer alle applicaties zijn geladen. Het volstaat daar de module <strong><em>[signals]</em></strong> te importeren: de decorators <strong><em>[@receiver]</em></strong> ervan koppelen de receivers wanneer ze worden uitgevoerd. De import gebeurt binnen de methode, en niet bovenaan het bestand, omdat een module die de modellen van de ORM gebruikt, pas kan worden geïmporteerd nadat de applicaties zijn geladen. De opmerking <strong><em>[# noqa: F401]</em></strong> draagt codecontrolehulpmiddelen op een „ongebruikte” import niet te markeren.</li>
+</ul>
+<h3 id="713-voor-en-na-de-view-de-logger-middleware">7.1.3. <span style="color: #1f4d78">Vóór en na de view: de Logger-middleware</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span>
+<span class="normal"><a href="#__codelineno-5-14">14</a></span>
+<span class="normal"><a href="#__codelineno-5-15">15</a></span>
+<span class="normal"><a href="#__codelineno-5-16">16</a></span>
+<span class="normal"><a href="#__codelineno-5-17">17</a></span>
+<span class="normal"><a href="#__codelineno-5-18">18</a></span>
+<span class="normal"><a href="#__codelineno-5-19">19</a></span>
+<span class="normal"><a href="#__codelineno-5-20">20</a></span>
+<span class="normal"><a href="#__codelineno-5-21">21</a></span>
+<span class="normal"><a href="#__codelineno-5-22">22</a></span>
+<span class="normal"><a href="#__codelineno-5-23">23</a></span>
+<span class="normal"><a href="#__codelineno-5-24">24</a></span>
+<span class="normal"><a href="#__codelineno-5-25">25</a></span>
+<span class="normal"><a href="#__codelineno-5-26">26</a></span>
+<span class="normal"><a href="#__codelineno-5-27">27</a></span>
+<span class="normal"><a href="#__codelineno-5-28">28</a></span>
+<span class="normal"><a href="#__codelineno-5-29">29</a></span>
+<span class="normal"><a href="#__codelineno-5-30">30</a></span>
+<span class="normal"><a href="#__codelineno-5-31">31</a></span>
+<span class="normal"><a href="#__codelineno-5-32">32</a></span>
+<span class="normal"><a href="#__codelineno-5-33">33</a></span>
+<span class="normal"><a href="#__codelineno-5-34">34</a></span>
+<span class="normal"><a href="#__codelineno-5-35">35</a></span>
+<span class="normal"><a href="#__codelineno-5-36">36</a></span>
+<span class="normal"><a href="#__codelineno-5-37">37</a></span>
+<span class="normal"><a href="#__codelineno-5-38">38</a></span>
+<span class="normal"><a href="#__codelineno-5-39">39</a></span>
+<span class="normal"><a href="#__codelineno-5-40">40</a></span>
+<span class="normal"><a href="#__codelineno-5-41">41</a></span>
+<span class="normal"><a href="#__codelineno-5-42">42</a></span>
+<span class="normal"><a href="#__codelineno-5-43">43</a></span>
+<span class="normal"><a href="#__codelineno-5-44">44</a></span>
+<span class="normal"><a href="#__codelineno-5-45">45</a></span>
+<span class="normal"><a href="#__codelineno-5-46">46</a></span>
+<span class="normal"><a href="#__codelineno-5-47">47</a></span>
+<span class="normal"><a href="#__codelineno-5-48">48</a></span>
+<span class="normal"><a href="#__codelineno-5-49">49</a></span>
+<span class="normal"><a href="#__codelineno-5-50">50</a></span>
+<span class="normal"><a href="#__codelineno-5-51">51</a></span>
+<span class="normal"><a href="#__codelineno-5-52">52</a></span>
+<span class="normal"><a href="#__codelineno-5-53">53</a></span>
+<span class="normal"><a href="#__codelineno-5-54">54</a></span>
+<span class="normal"><a href="#__codelineno-5-55">55</a></span>
+<span class="normal"><a href="#__codelineno-5-56">56</a></span>
+<span class="normal"><a href="#__codelineno-5-57">57</a></span>
+<span class="normal"><a href="#__codelineno-5-58">58</a></span>
+<span class="normal"><a href="#__codelineno-5-59">59</a></span>
+<span class="normal"><a href="#__codelineno-5-60">60</a></span>
+<span class="normal"><a href="#__codelineno-5-61">61</a></span>
+<span class="normal"><a href="#__codelineno-5-62">62</a></span>
+<span class="normal"><a href="#__codelineno-5-63">63</a></span>
+<span class="normal"><a href="#__codelineno-5-64">64</a></span>
+<span class="normal"><a href="#__codelineno-5-65">65</a></span>
+<span class="normal"><a href="#__codelineno-5-66">66</a></span>
+<span class="normal"><a href="#__codelineno-5-67">67</a></span>
+<span class="normal"><a href="#__codelineno-5-68">68</a></span>
+<span class="normal"><a href="#__codelineno-5-69">69</a></span>
+<span class="normal"><a href="#__codelineno-5-70">70</a></span>
+<span class="normal"><a href="#__codelineno-5-71">71</a></span>
+<span class="normal"><a href="#__codelineno-5-72">72</a></span>
+<span class="normal"><a href="#__codelineno-5-73">73</a></span>
+<span class="normal"><a href="#__codelineno-5-74">74</a></span>
+<span class="normal"><a href="#__codelineno-5-75">75</a></span>
+<span class="normal"><a href="#__codelineno-5-76">76</a></span>
+<span class="normal"><a href="#__codelineno-5-77">77</a></span>
+<span class="normal"><a href="#__codelineno-5-78">78</a></span>
+<span class="normal"><a href="#__codelineno-5-79">79</a></span>
+<span class="normal"><a href="#__codelineno-5-80">80</a></span>
+<span class="normal"><a href="#__codelineno-5-81">81</a></span>
+<span class="normal"><a href="#__codelineno-5-82">82</a></span>
+<span class="normal"><a href="#__codelineno-5-83">83</a></span>
+<span class="normal"><a href="#__codelineno-5-84">84</a></span>
+<span class="normal"><a href="#__codelineno-5-85">85</a></span>
+<span class="normal"><a href="#__codelineno-5-86">86</a></span>
+<span class="normal"><a href="#__codelineno-5-87">87</a></span>
+<span class="normal"><a href="#__codelineno-5-88">88</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="c1"># calc/middleware.py: de middlewares van voorbeeld 24, in de volgorde van de instelling MIDDLEWARE</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">BadRequest</span><span class="p">,</span> <span class="n">PermissionDenied</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">Http404</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">timer</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">DomainError</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.logger</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="c1"># de EERSTE middleware: hij ziet elk verzoek voorbijkomen vóór de andere (en vóór</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="c1"># de routering), en het antwoord NA alle andere</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a><span class="k">class</span><span class="w"> </span><span class="nc">Logger</span><span class="p">:</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">get_response</span><span class="p">):</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span> <span class="o">=</span> <span class="n">get_response</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17"></a>
+<a id="__codelineno-5-18" name="__codelineno-5-18"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19"></a>        <span class="n">log</span><span class="p">(</span><span class="s2">"1. Logger, before (before the routing)"</span><span class="p">)</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20"></a>        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21"></a>        <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s2">"7. Logger, after (code </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22"></a>        <span class="k">return</span> <span class="n">response</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23"></a>
+<a id="__codelineno-5-24" name="__codelineno-5-24"></a>
+<a id="__codelineno-5-25" name="__codelineno-5-25"></a><span class="c1"># process_view: NA de routering: de middleware kent de gekozen route</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26"></a><span class="k">class</span><span class="w"> </span><span class="nc">Block</span><span class="p">:</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">get_response</span><span class="p">):</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span> <span class="o">=</span> <span class="n">get_response</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29"></a>
+<a id="__codelineno-5-30" name="__codelineno-5-30"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32"></a>
+<a id="__codelineno-5-33" name="__codelineno-5-33"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">process_view</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">view_func</span><span class="p">,</span> <span class="n">view_args</span><span class="p">,</span> <span class="n">view_kwargs</span><span class="p">):</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34"></a>        <span class="c1"># resolver_match: het resultaat van de routering (de view, de naam van de route...)</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35"></a>        <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s2">"3. Block, process_view (route: </span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">resolver_match</span><span class="o">.</span><span class="n">url_name</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36"></a>        <span class="k">if</span> <span class="s2">"block"</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="p">:</span>
+<a id="__codelineno-5-37" name="__codelineno-5-37"></a>            <span class="c1"># een exception: de rest (Timer, de view) wordt niet uitgevoerd</span>
+<a id="__codelineno-5-38" name="__codelineno-5-38"></a>            <span class="k">raise</span> <span class="n">PermissionDenied</span><span class="p">(</span><span class="s2">"access blocked"</span><span class="p">)</span>
+<a id="__codelineno-5-39" name="__codelineno-5-39"></a>        <span class="k">return</span> <span class="kc">None</span>
+<a id="__codelineno-5-40" name="__codelineno-5-40"></a>
+<a id="__codelineno-5-41" name="__codelineno-5-41"></a>
+<a id="__codelineno-5-42" name="__codelineno-5-42"></a><span class="c1"># een middleware die alleen optreedt voor de views die met de decorator @timed zijn gemarkeerd:</span>
+<a id="__codelineno-5-43" name="__codelineno-5-43"></a><span class="c1"># VÓÓR de view (process_view), NA de view; het einde van de meting wordt toevertrouwd aan het</span>
+<a id="__codelineno-5-44" name="__codelineno-5-44"></a><span class="c1"># signaal request_finished (zie calc/signals.py)</span>
+<a id="__codelineno-5-45" name="__codelineno-5-45"></a><span class="k">class</span><span class="w"> </span><span class="nc">Timer</span><span class="p">:</span>
+<a id="__codelineno-5-46" name="__codelineno-5-46"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">get_response</span><span class="p">):</span>
+<a id="__codelineno-5-47" name="__codelineno-5-47"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span> <span class="o">=</span> <span class="n">get_response</span>
+<a id="__codelineno-5-48" name="__codelineno-5-48"></a>
+<a id="__codelineno-5-49" name="__codelineno-5-49"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+<a id="__codelineno-5-50" name="__codelineno-5-50"></a>        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-5-51" name="__codelineno-5-51"></a>        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"timed"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+<a id="__codelineno-5-52" name="__codelineno-5-52"></a>            <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s2">"6. Timer, after the view (code </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<a id="__codelineno-5-53" name="__codelineno-5-53"></a>        <span class="k">return</span> <span class="n">response</span>
+<a id="__codelineno-5-54" name="__codelineno-5-54"></a>
+<a id="__codelineno-5-55" name="__codelineno-5-55"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">process_view</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">view_func</span><span class="p">,</span> <span class="n">view_args</span><span class="p">,</span> <span class="n">view_kwargs</span><span class="p">):</span>
+<a id="__codelineno-5-56" name="__codelineno-5-56"></a>        <span class="c1"># getattr(object, name, default): het attribuut van het object, of de standaardwaarde als het niet bestaat</span>
+<a id="__codelineno-5-57" name="__codelineno-5-57"></a>        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">view_func</span><span class="p">,</span> <span class="s2">"timed"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+<a id="__codelineno-5-58" name="__codelineno-5-58"></a>            <span class="n">log</span><span class="p">(</span><span class="s2">"4. Timer, process_view (before the view)"</span><span class="p">)</span>
+<a id="__codelineno-5-59" name="__codelineno-5-59"></a>            <span class="n">request</span><span class="o">.</span><span class="n">timed</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-5-60" name="__codelineno-5-60"></a>            <span class="n">timer</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<a id="__codelineno-5-61" name="__codelineno-5-61"></a>        <span class="k">return</span> <span class="kc">None</span>
+<a id="__codelineno-5-62" name="__codelineno-5-62"></a>
+<a id="__codelineno-5-63" name="__codelineno-5-63"></a>
+<a id="__codelineno-5-64" name="__codelineno-5-64"></a><span class="c1"># process_exception: een exception heeft de view verlaten; deze middleware vervangt die</span>
+<a id="__codelineno-5-65" name="__codelineno-5-65"></a><span class="c1"># door onze foutpagina</span>
+<a id="__codelineno-5-66" name="__codelineno-5-66"></a><span class="k">class</span><span class="w"> </span><span class="nc">ErrorPage</span><span class="p">:</span>
+<a id="__codelineno-5-67" name="__codelineno-5-67"></a>    <span class="n">CODES</span> <span class="o">=</span> <span class="p">{</span><span class="n">BadRequest</span><span class="p">:</span> <span class="mi">400</span><span class="p">,</span> <span class="n">PermissionDenied</span><span class="p">:</span> <span class="mi">403</span><span class="p">,</span> <span class="n">Http404</span><span class="p">:</span> <span class="mi">404</span><span class="p">}</span>
+<a id="__codelineno-5-68" name="__codelineno-5-68"></a>
+<a id="__codelineno-5-69" name="__codelineno-5-69"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">get_response</span><span class="p">):</span>
+<a id="__codelineno-5-70" name="__codelineno-5-70"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span> <span class="o">=</span> <span class="n">get_response</span>
+<a id="__codelineno-5-71" name="__codelineno-5-71"></a>
+<a id="__codelineno-5-72" name="__codelineno-5-72"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+<a id="__codelineno-5-73" name="__codelineno-5-73"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+<a id="__codelineno-5-74" name="__codelineno-5-74"></a>
+<a id="__codelineno-5-75" name="__codelineno-5-75"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">process_exception</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">exception</span><span class="p">):</span>
+<a id="__codelineno-5-76" name="__codelineno-5-76"></a>        <span class="k">for</span> <span class="bp">cls</span><span class="p">,</span> <span class="n">code</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">CODES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-5-77" name="__codelineno-5-77"></a>            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exception</span><span class="p">,</span> <span class="bp">cls</span><span class="p">):</span>
+<a id="__codelineno-5-78" name="__codelineno-5-78"></a>                <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x. ErrorPage, process_exception (HTTP </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<a id="__codelineno-5-79" name="__codelineno-5-79"></a>                <span class="k">break</span>
+<a id="__codelineno-5-80" name="__codelineno-5-80"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-5-81" name="__codelineno-5-81"></a>            <span class="c1"># het else van een for-lus: wordt uitgevoerd als de lus niet door break is onderbroken</span>
+<a id="__codelineno-5-82" name="__codelineno-5-82"></a>            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exception</span><span class="p">,</span> <span class="n">DomainError</span><span class="p">):</span>
+<a id="__codelineno-5-83" name="__codelineno-5-83"></a>                <span class="k">return</span> <span class="kc">None</span>    <span class="c1"># de overige: de foutpagina van Django</span>
+<a id="__codelineno-5-84" name="__codelineno-5-84"></a>            <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x. ErrorPage, process_exception (DomainError: </span><span class="si">{</span><span class="n">exception</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<a id="__codelineno-5-85" name="__codelineno-5-85"></a>            <span class="n">code</span> <span class="o">=</span> <span class="mi">500</span>
+<a id="__codelineno-5-86" name="__codelineno-5-86"></a>        <span class="c1"># het antwoord vervangt de exception; het gaat vervolgens terug door de middlewares</span>
+<a id="__codelineno-5-87" name="__codelineno-5-87"></a>        <span class="c1"># (Timer, dan Logger), als een gewoon antwoord</span>
+<a id="__codelineno-5-88" name="__codelineno-5-88"></a>        <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"error.html"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"code"</span><span class="p">:</span> <span class="n">code</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="n">code</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regels 14–22: de eerste middleware in de configuratie: ze verwerkt het verzoek vóór alle andere (bericht nr. 1) en het antwoord na alle andere (bericht nr. 7), samen met de code ervan (<strong><em>[status_code]</em></strong>). Ze kent de route niet, aangezien de routing nog niet heeft plaatsgevonden. Ze wordt gebruikt voor verwerking die voor alle verzoeken geldt: logging, het afhandelen van een proxy (de casus gaat hierop in bij het IP-adres van de clients)...</li>
+</ul>
+<h3 id="714-routing-calcconverterspy">7.1.4. <span style="color: #1f4d78">Routing: calc/converters.py</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span>
+<span class="normal"><a href="#__codelineno-6-17">17</a></span>
+<span class="normal"><a href="#__codelineno-6-18">18</a></span>
+<span class="normal"><a href="#__codelineno-6-19">19</a></span>
+<span class="normal"><a href="#__codelineno-6-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c1"># calc/converters.py: een padconverter (zie voorbeeld 12): het segment</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="c1"># omgezet in een geheel getal, of in None als het geen geheel getal is (dan beslist</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="c1"># de view)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.logger</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">IntegerConverter</span><span class="p">:</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>    <span class="c1"># elk segment, zonder schuine streep</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a>    <span class="n">regex</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"[^/]+"</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_python</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a>        <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s1">'2. IntegerConverter, the routing (received value: "</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s1">")'</span><span class="p">)</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a>            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a>        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a>            <span class="k">return</span> <span class="kc">None</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18"></a>
+<a id="__codelineno-6-19" name="__codelineno-6-19"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_url</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20"></a>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Een routeconverter (voorbeeld 12), die bericht nr. 2 schrijft. Ze accepteert elk segment (de expressie <strong><em>[[^/]+]</em></strong>: een of meer tekens die geen schuine strepen zijn) en zet het om naar een geheel getal, of naar <strong><em>[None]</em></strong> als het dat niet is: anders dan de converter <strong><em>[int]</em></strong> (voorbeeld 02), die voor <strong><em>[/square/abc]</em></strong> een 404-pagina zou geven; hier bepaalt de view de afloop. Het bestand <strong><em>[config/urls.py]</em></strong> registreert ze als [integer]:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span>
+<span class="normal"><a href="#__codelineno-7-11">11</a></span>
+<span class="normal"><a href="#__codelineno-7-12">12</a></span>
+<span class="normal"><a href="#__codelineno-7-13">13</a></span>
+<span class="normal"><a href="#__codelineno-7-14">14</a></span>
+<span class="normal"><a href="#__codelineno-7-15">15</a></span>
+<span class="normal"><a href="#__codelineno-7-16">16</a></span>
+<span class="normal"><a href="#__codelineno-7-17">17</a></span>
+<span class="normal"><a href="#__codelineno-7-18">18</a></span>
+<span class="normal"><a href="#__codelineno-7-19">19</a></span>
+<span class="normal"><a href="#__codelineno-7-20">20</a></span>
+<span class="normal"><a href="#__codelineno-7-21">21</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="c1"># config/urls.py: de hoofdrouteringstabel</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">path</span><span class="p">,</span> <span class="n">register_converter</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">calc</span><span class="w"> </span><span class="kn">import</span> <span class="n">errors</span><span class="p">,</span> <span class="n">views</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">calc.converters</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntegerConverter</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a>
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="c1"># de converter "integer" (zie calc/converters.py)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a><span class="n">register_converter</span><span class="p">(</span><span class="n">IntegerConverter</span><span class="p">,</span> <span class="s2">"integer"</span><span class="p">)</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a>
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="n">urlpatterns</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a>    <span class="n">path</span><span class="p">(</span><span class="s2">"square/&lt;integer:n&gt;"</span><span class="p">,</span> <span class="n">views</span><span class="o">.</span><span class="n">square</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"square"</span><span class="p">),</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a><span class="p">]</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14"></a>
+<a id="__codelineno-7-15" name="__codelineno-7-15"></a><span class="c1"># de views van de foutpagina's van de applicatie: Django gebruikt ze voor de fouten</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16"></a><span class="c1"># 400, 403, 404 en 500 (behalve, in debugmodus, voor 400, 404 en 500, die het vervangt</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17"></a><span class="c1"># door zijn gedetailleerde pagina's)</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18"></a><span class="n">handler400</span> <span class="o">=</span> <span class="n">errors</span><span class="o">.</span><span class="n">page_400</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19"></a><span class="n">handler403</span> <span class="o">=</span> <span class="n">errors</span><span class="o">.</span><span class="n">page_403</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20"></a><span class="n">handler404</span> <span class="o">=</span> <span class="n">errors</span><span class="o">.</span><span class="n">page_404</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21"></a><span class="n">handler500</span> <span class="o">=</span> <span class="n">errors</span><span class="o">.</span><span class="n">page_500</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regels 18–21: de views voor de foutpagina&#x27;s, verderop beschreven.</li>
+</ul>
+<h3 id="715-na-de-routing-de-middleware-block">7.1.5. <span style="color: #1f4d78">Na de routing: de middleware „Block”</span></h3>
+<p>We keren terug naar het bestand <strong><em>[calc/middleware.py]</em></strong>:</p>
+<ul>
+<li>Regels 26–39: de tweede middleware treedt alleen op in de methode <code>***[process\_view]</code><strong><em>, na de routing. </em></strong>[request.resolver_match]<strong><em> beschrijft het resultaat van de routing (voorbeeld 16): de naam van de route (</em></strong>[url_name]***), de view en de parameters ervan. Bericht nr. 3;</li>
+<li>Regels 36–38: de parameter <strong><em>[?block]</em></strong> van de URL veroorzaakt een 403-fout (Forbidden, toegang geweigerd): de uitzondering <strong><em>[PermissionDenied]</em></strong> onderbreekt de verwerking; de volgende <strong><em>[process_view]s</em></strong> en de view worden niet aangeroepen.</li>
+</ul>
+<h3 id="716-voor-de-view-de-timer-middleware-en-de-decorator-timed">7.1.6. <span style="color: #1f4d78">Vóór de view: de Timer-middleware en de decorator @timed</span></h3>
+<p>We willen alleen bepaalde views timen, namelijk de views die erom vragen. Daarvoor hoeven we ze alleen te markeren met een decorator van eigen makelij:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-8-10">10</a></span>
+<span class="normal"><a href="#__codelineno-8-11">11</a></span>
+<span class="normal"><a href="#__codelineno-8-12">12</a></span>
+<span class="normal"><a href="#__codelineno-8-13">13</a></span>
+<span class="normal"><a href="#__codelineno-8-14">14</a></span>
+<span class="normal"><a href="#__codelineno-8-15">15</a></span>
+<span class="normal"><a href="#__codelineno-8-16">16</a></span>
+<span class="normal"><a href="#__codelineno-8-17">17</a></span>
+<span class="normal"><a href="#__codelineno-8-18">18</a></span>
+<span class="normal"><a href="#__codelineno-8-19">19</a></span>
+<span class="normal"><a href="#__codelineno-8-20">20</a></span>
+<span class="normal"><a href="#__codelineno-8-21">21</a></span>
+<span class="normal"><a href="#__codelineno-8-22">22</a></span>
+<span class="normal"><a href="#__codelineno-8-23">23</a></span>
+<span class="normal"><a href="#__codelineno-8-24">24</a></span>
+<span class="normal"><a href="#__codelineno-8-25">25</a></span>
+<span class="normal"><a href="#__codelineno-8-26">26</a></span>
+<span class="normal"><a href="#__codelineno-8-27">27</a></span>
+<span class="normal"><a href="#__codelineno-8-28">28</a></span>
+<span class="normal"><a href="#__codelineno-8-29">29</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="c1"># calc/timer.py: één stopwatch per uitvoeringsthread en de decorator @timed</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="c1"># threading.local: een object waarvan de attributen EIGEN zijn aan elke uitvoeringsthread</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="c1"># (thread); de server handelt elk verzoek af in zijn eigen thread</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a><span class="n">_local</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">local</span><span class="p">()</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">():</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a>    <span class="c1"># perf_counter_ns: een nauwkeurige klok, in nanoseconden</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13"></a>    <span class="n">_local</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter_ns</span><span class="p">()</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14"></a>
+<a id="__codelineno-8-15" name="__codelineno-8-15"></a>
+<a id="__codelineno-8-16" name="__codelineno-8-16"></a><span class="c1"># de verstreken tijd in milliseconden, of None als de stopwatch niet is gestart</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17"></a><span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">():</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18"></a>    <span class="n">start</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">_local</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19"></a>    <span class="n">_local</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20"></a>    <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21"></a>        <span class="k">return</span> <span class="kc">None</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22"></a>    <span class="k">return</span> <span class="nb">round</span><span class="p">((</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter_ns</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">)</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23"></a>
+<a id="__codelineno-8-24" name="__codelineno-8-24"></a>
+<a id="__codelineno-8-25" name="__codelineno-8-25"></a><span class="c1"># een DECORATOR die de view niet verandert: hij MARKEERT hem, met een attribuut dat de</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26"></a><span class="c1"># middleware Timer kan lezen</span>
+<a id="__codelineno-8-27" name="__codelineno-8-27"></a><span class="k">def</span><span class="w"> </span><span class="nf">timed</span><span class="p">(</span><span class="n">view</span><span class="p">):</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28"></a>    <span class="n">view</span><span class="o">.</span><span class="n">timed</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-8-29" name="__codelineno-8-29"></a>    <span class="k">return</span> <span class="n">view</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regels 27–29: een decorator die de view niet vervangt; hij voegt een attribuut <strong><em>[timed]</em></strong> toe en geeft de view terug. In <em>[Python]</em> is een functie een object waaraan attributen kunnen worden toegevoegd. Zo markeert <em>[Django]</em> zelf bepaalde views: <strong><em>[@csrf_exempt]</em></strong> (voorbeeld 18) voegt het attribuut <strong><em>[csrf_exempt]</em></strong> toe, dat <strong><em>[CsrfViewMiddleware]</em></strong> leest in de methode <strong><em>[process_view]</em></strong>;</li>
+<li>Regel 8: het tijdstip moet van <strong><em>[process_view]</em></strong> naar het signaal <strong><em>[request_finished]</em></strong> worden doorgegeven. De server verwerkt echter meerdere verzoeken tegelijk: een gewone modulevariabele zou door alle verzoeken worden gedeeld. Een object <strong><em>[threading.local]</em></strong> heeft attributen die specifiek zijn voor elke thread: elk verzoek, verwerkt in een eigen thread, heeft zijn eigen starttijd;</li>
+<li>regels 11–22: de timer starten en stoppen. <strong><em>[time.perf_counter_ns()]</em></strong> is een nauwkeurige klok, in nanoseconden, bedoeld om tijdsduren te meten. <strong><em>[getattr(object, name, default)]</em></strong> geeft een attribuut van een object terug, of de standaardwaarde als het niet bestaat: de timer is in deze thread mogelijk niet gestart. De duur wordt in milliseconden teruggegeven.</li>
+</ul>
+<p>De middleware die de markering leest, in het bestand <strong><em>[calc/middleware.py]</em></strong>:</p>
+<ul>
+<li>regels 55–61: in <strong><em>[process_view]</em></strong> wordt, als de view de markering bevat, bericht nr. 4 verzonden en start de timer. De markering wordt ook in het request bewaard voor later gebruik. De decorator <strong><em>[@require_GET]</em></strong>, die bovenop <strong><em>[@timed]</em></strong> is toegepast (bestand <strong><em>[calc/views.py]</em></strong>), wist de markering niet: <strong><em>[functools.wraps]</em></strong> (voorbeeld 08) kopieert de attributen van de functie die wordt omhuld;</li>
+<li>regels 49–53: in <strong><em>[__call__]</em></strong>, na de view, bericht nr. 6, met de responscode, als de view is getimed.</li>
+</ul>
+<h3 id="717-de-view-calcviewspy">7.1.7. <span style="color: #1f4d78">De view: calc/views.py</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-9-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-9-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-9-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-9-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-9-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-9-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-9-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-9-10">10</a></span>
+<span class="normal"><a href="#__codelineno-9-11">11</a></span>
+<span class="normal"><a href="#__codelineno-9-12">12</a></span>
+<span class="normal"><a href="#__codelineno-9-13">13</a></span>
+<span class="normal"><a href="#__codelineno-9-14">14</a></span>
+<span class="normal"><a href="#__codelineno-9-15">15</a></span>
+<span class="normal"><a href="#__codelineno-9-16">16</a></span>
+<span class="normal"><a href="#__codelineno-9-17">17</a></span>
+<span class="normal"><a href="#__codelineno-9-18">18</a></span>
+<span class="normal"><a href="#__codelineno-9-19">19</a></span>
+<span class="normal"><a href="#__codelineno-9-20">20</a></span>
+<span class="normal"><a href="#__codelineno-9-21">21</a></span>
+<span class="normal"><a href="#__codelineno-9-22">22</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="c1"># calc/views.py: een getimede view</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">BadRequest</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.views.decorators.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">require_GET</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">DomainError</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.logger</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.timer</span><span class="w"> </span><span class="kn">import</span> <span class="n">timed</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10"></a>
+<a id="__codelineno-9-11" name="__codelineno-9-11"></a>
+<a id="__codelineno-9-12" name="__codelineno-9-12"></a><span class="c1"># n: de routeparameter, geleverd door onze converter IntegerConverter;</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13"></a><span class="c1"># @timed: de middleware Timer meet de duur van deze view</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14"></a><span class="nd">@require_GET</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15"></a><span class="nd">@timed</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16"></a><span class="k">def</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17"></a>    <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s2">"5. view square(</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18"></a>    <span class="k">if</span> <span class="n">n</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19"></a>        <span class="k">raise</span> <span class="n">BadRequest</span><span class="p">(</span><span class="s2">"not an integer"</span><span class="p">)</span>    <span class="c1"># fout 400: zie ErrorPage</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">13</span><span class="p">:</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21"></a>        <span class="k">raise</span> <span class="n">DomainError</span><span class="p">(</span><span class="s2">"13 brings bad luck"</span><span class="p">)</span>    <span class="c1"># een "onverwachte" fout</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22"></a>    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"calc/result.html"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"square"</span><span class="p">:</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">})</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regel 15: de view is gemarkeerd met onze decorator <strong><em>[@timed]</em></strong>;</li>
+<li>regel 16: de parameter <strong><em>[n]</em></strong> wordt geleverd door onze converter;</li>
+<li>regels 18–19: een parameter die geen geheel getal is: fout 400 (Bad Request), veroorzaakt door de exception <strong><em>[BadRequest]</em></strong> (voorbeeld 07);</li>
+<li>regels 20–21: het getal 13 veroorzaakt een „onverwachte” fout, een exception <strong><em>[DomainError]</em></strong> van de applicatie;</li>
+<li>regel 22: het normale geval. De template <strong><em>[calc/result.html]</em></strong> toont simpelweg het resultaat.</li>
+</ul>
+<h3 id="718-foutafhandeling-de-middleware-errorpage-en-de-foutviews">7.1.8. <span style="color: #1f4d78">Foutafhandeling: de middleware ErrorPage en de foutviews</span></h3>
+<p>De laatste middleware in het bestand <strong><em>[calc/middleware.py]</em></strong> vervangt de foutpagina&#x27;s van <em>[Django]</em> door onze eigen pagina&#x27;s, voor exceptions die aan de view ontsnappen:</p>
+<ul>
+<li>regel 67: een dictionary waarvan de sleutels exceptionklassen zijn en de waarden de bijbehorende HTTP-codes;</li>
+<li>regels 76–79: <strong><em>[isinstance]</em></strong> (voorbeeld 03) controleert of de exception tot een van deze klassen (of een kindklasse) behoort. Zo ja, dan wordt bericht nr. x getoond, samen met de code, en <strong><em>[break]</em></strong> beëindigt de lus;</li>
+<li>regels 80–85: de <strong><em>[else]</em></strong> van een <strong><em>[for]</em></strong>-lus wordt uitgevoerd als de lus is voltooid zonder <strong><em>[break]</em></strong>: geen van de drie klassen past. Een exception <strong><em>[DomainError]</em></strong> is een „onverwachte” fout, die wordt omgezet in een „eigen” foutpagina met statuscode 500 (Internal Server Error). Het bericht van de exception wordt in de console getoond, maar niet op de pagina: het kan interne details bevatten die niet relevant zijn voor de gebruiker. Andere exceptions worden afgehandeld door <em>[Django]</em> (<strong><em>[return None]</em></strong>);</li>
+<li>regel 88: de response die de exception vervangt. Die passeert vervolgens de voorgaande middleware-componenten ([Timer], daarna [Logger]), net als een gewone response.</li>
+</ul>
+<p>Deze middleware handelt alleen exceptions af die door de view zijn opgeworpen. In andere gevallen (de exception <strong><em>[PermissionDenied]</em></strong> van de middleware <strong><em>[Block]</em></strong>, de 404-fout van een URL-middleware zonder route) <em>[Django]</em> gebruikt de foutviews van de applicatie, die in het bestand <strong><em>[config/urls.py]</em></strong> worden gedeclareerd met de variabelen <strong><em>[handler400]</em></strong>, <strong><em>[handler403]</em></strong>, <strong><em>[handler404]</em></strong> en <strong><em>[handler500]</em></strong> (regels 18–21) en die zijn geschreven in het bestand <strong><em>[calc/errors.py]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-10-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-10-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-10-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-10-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-10-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-10-10">10</a></span>
+<span class="normal"><a href="#__codelineno-10-11">11</a></span>
+<span class="normal"><a href="#__codelineno-10-12">12</a></span>
+<span class="normal"><a href="#__codelineno-10-13">13</a></span>
+<span class="normal"><a href="#__codelineno-10-14">14</a></span>
+<span class="normal"><a href="#__codelineno-10-15">15</a></span>
+<span class="normal"><a href="#__codelineno-10-16">16</a></span>
+<span class="normal"><a href="#__codelineno-10-17">17</a></span>
+<span class="normal"><a href="#__codelineno-10-18">18</a></span>
+<span class="normal"><a href="#__codelineno-10-19">19</a></span>
+<span class="normal"><a href="#__codelineno-10-20">20</a></span>
+<span class="normal"><a href="#__codelineno-10-21">21</a></span>
+<span class="normal"><a href="#__codelineno-10-22">22</a></span>
+<span class="normal"><a href="#__codelineno-10-23">23</a></span>
+<span class="normal"><a href="#__codelineno-10-24">24</a></span>
+<span class="normal"><a href="#__codelineno-10-25">25</a></span>
+<span class="normal"><a href="#__codelineno-10-26">26</a></span>
+<span class="normal"><a href="#__codelineno-10-27">27</a></span>
+<span class="normal"><a href="#__codelineno-10-28">28</a></span>
+<span class="normal"><a href="#__codelineno-10-29">29</a></span>
+<span class="normal"><a href="#__codelineno-10-30">30</a></span>
+<span class="normal"><a href="#__codelineno-10-31">31</a></span>
+<span class="normal"><a href="#__codelineno-10-32">32</a></span>
+<span class="normal"><a href="#__codelineno-10-33">33</a></span>
+<span class="normal"><a href="#__codelineno-10-34">34</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="c1"># calc/errors.py: een exception van de applicatie en de views van de foutpagina's</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a>
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">.logger</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="c1"># een exception van de applicatie: een "onverwachte" fout van een bepaald type</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">DomainError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a>    <span class="k">pass</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a>
+<a id="__codelineno-10-12" name="__codelineno-10-12"></a>
+<a id="__codelineno-10-13" name="__codelineno-10-13"></a><span class="c1"># de views van de foutpagina's (zie config/urls.py): exception is de exception die de</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14"></a><span class="c1"># fout heeft veroorzaakt</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">page_400</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">exception</span><span class="p">):</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16"></a>    <span class="k">return</span> <span class="n">page</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17"></a>
+<a id="__codelineno-10-18" name="__codelineno-10-18"></a>
+<a id="__codelineno-10-19" name="__codelineno-10-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">page_403</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">exception</span><span class="p">):</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20"></a>    <span class="k">return</span> <span class="n">page</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="mi">403</span><span class="p">)</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21"></a>
+<a id="__codelineno-10-22" name="__codelineno-10-22"></a>
+<a id="__codelineno-10-23" name="__codelineno-10-23"></a><span class="k">def</span><span class="w"> </span><span class="nf">page_404</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">exception</span><span class="p">):</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24"></a>    <span class="k">return</span> <span class="n">page</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="mi">404</span><span class="p">)</span>
+<a id="__codelineno-10-25" name="__codelineno-10-25"></a>
+<a id="__codelineno-10-26" name="__codelineno-10-26"></a>
+<a id="__codelineno-10-27" name="__codelineno-10-27"></a><span class="c1"># de pagina 500 ontvangt de exception niet</span>
+<a id="__codelineno-10-28" name="__codelineno-10-28"></a><span class="k">def</span><span class="w"> </span><span class="nf">page_500</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29"></a>    <span class="k">return</span> <span class="n">page</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30"></a>
+<a id="__codelineno-10-31" name="__codelineno-10-31"></a>
+<a id="__codelineno-10-32" name="__codelineno-10-32"></a><span class="k">def</span><span class="w"> </span><span class="nf">page</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">code</span><span class="p">):</span>
+<a id="__codelineno-10-33" name="__codelineno-10-33"></a>    <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x. view of the error page </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-10-34" name="__codelineno-10-34"></a>    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s2">"error.html"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"code"</span><span class="p">:</span> <span class="n">code</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="n">code</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regels 9–10: de applicatie-exception: een klasse die erft van <strong><em>[Exception]</em></strong>, zonder er iets aan toe te voegen (<strong><em>[pass]</em></strong> is de instructie die niets doet: een blok mag niet leeg zijn);</li>
+<li>regels 15–29: de foutviews ontvangen het request en de exception (behalve view 500, die alleen het request ontvangt);</li>
+<li>regels 32–34: voor alle fouten dezelfde foutpagina, met de foutcode (bericht nr. x).</li>
+</ul>
+<p>Er is één subtiliteit: in debugmodus <em>[Django]</em> behoudt het zijn gedetailleerde pagina&#x27;s voor de fouten 400, 404 en 500 en gebruikt het deze views alleen voor fout 403. Dat is bewust: tijdens de ontwikkeling is de gedetailleerde pagina nuttiger. Buiten de debugmodus worden alle vier de views gebruikt. Zonder deze views zou <em>[Django]</em> buiten de debugmodus zijn eenvoudige standaardpagina&#x27;s gebruiken (voorbeeld 03), of templates van de applicatie met de namen <strong><em>[400.html]</em></strong>, <strong><em>[403.html]</em></strong>, <strong><em>[404.html]</em></strong> en <strong><em>[500.html]</em></strong> als die bestaan: dat is een andere, nog eenvoudigere manier om de foutpagina&#x27;s te vervangen. De foutpagina van de applicatie:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-11-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-11-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-11-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-11-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-11-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-11-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-11-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-11-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-11-10">10</a></span>
+<span class="normal"><a href="#__codelineno-11-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>{% extends "layout.html" %}
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a>{# de foutpagina; het model ervan: de foutcode #}
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a>{% block content %}
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a>  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"alert alert-danger"</span><span class="p">&gt;</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a>    <span class="p">&lt;</span><span class="nt">h1</span> <span class="na">class</span><span class="o">=</span><span class="s">"h4"</span><span class="p">&gt;</span>Error {{ code }}<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7"></a>    <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"mb-0"</span><span class="p">&gt;</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8"></a>      {% if code == 400 %}Bad request.{% elif code == 403 %}Access denied.{% elif code == 404 %}Page not found.{% else %}Internal server error.{% endif %}
+<a id="__codelineno-11-9" name="__codelineno-11-9"></a>    <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10"></a>  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11"></a>{% endblock %}
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regel 8: DTL kent geen in de template gedefinieerde dictionary; het bericht wordt gekozen door een reeks <strong><em>[{% elif %}]</em></strong>.</li>
+</ul>
+<h3 id="719-uitvoering">7.1.9. <span style="color: #1f4d78">Uitvoering</span></h3>
+<p>Het normale geval, <strong><em>[/square/7]</em></strong>:</p>
+<p><img src="images/10000000000002BE0000008DDB4BB43E.png" width="428" height="86" style="width:11.322cm;height:2.274cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BE0000008DDB4BB43E.png" /></p>
+<p>De console van de server toont de stappen, in volgorde:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-12-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-12-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-12-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-12-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-12-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-12-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-12-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-12-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-12-10">10</a></span>
+<span class="normal"><a href="#__codelineno-12-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a>--- GET /square/7
+<a id="__codelineno-12-2" name="__codelineno-12-2"></a>0. signal request_started
+<a id="__codelineno-12-3" name="__codelineno-12-3"></a>1. Logger, before (before the routing)
+<a id="__codelineno-12-4" name="__codelineno-12-4"></a>2. IntegerConverter, the routing (received value: "7")
+<a id="__codelineno-12-5" name="__codelineno-12-5"></a>3. Block, process_view (route: square)
+<a id="__codelineno-12-6" name="__codelineno-12-6"></a>4. Timer, process_view (before the view)
+<a id="__codelineno-12-7" name="__codelineno-12-7"></a>5. view square(7)
+<a id="__codelineno-12-8" name="__codelineno-12-8"></a>6. Timer, after the view (code 200)
+<a id="__codelineno-12-9" name="__codelineno-12-9"></a>7. Logger, after (code 200)
+<a id="__codelineno-12-10" name="__codelineno-12-10"></a>[27/Sep/2026 19:38:41] "GET /square/7 HTTP/1.1" 200 359
+<a id="__codelineno-12-11" name="__codelineno-12-11"></a>8. signal request_finished (end, 5 ms)
+</code></pre></div></td></tr></table></div>
+<p>De regel tussen vierkante haken is het log van de ontwikkelserver, dat wordt geschreven nadat de response is verzonden, vlak vóór het signaal <strong><em>[request_finished]</em></strong>. Een geblokkeerde toegang, <strong><em>[/square/7?block]</em></strong>:</p>
+<p><img src="images/10000000000002BE000000BFEBBB962F.png" width="428" height="116" style="width:11.322cm;height:3.08cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BE000000BFEBBB962F.png" /></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-13-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-13-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-13-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-13-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-13-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-13-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-13-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-13-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-13-10">10</a></span>
+<span class="normal"><a href="#__codelineno-13-11">11</a></span>
+<span class="normal"><a href="#__codelineno-13-12">12</a></span>
+<span class="normal"><a href="#__codelineno-13-13">13</a></span>
+<span class="normal"><a href="#__codelineno-13-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a>--- GET /square/7
+<a id="__codelineno-13-2" name="__codelineno-13-2"></a>0. signal request_started
+<a id="__codelineno-13-3" name="__codelineno-13-3"></a>1. Logger, before (before the routing)
+<a id="__codelineno-13-4" name="__codelineno-13-4"></a>2. IntegerConverter, the routing (received value: "7")
+<a id="__codelineno-13-5" name="__codelineno-13-5"></a>3. Block, process_view (route: square)
+<a id="__codelineno-13-6" name="__codelineno-13-6"></a>x. view of the error page 403
+<a id="__codelineno-13-7" name="__codelineno-13-7"></a>Forbidden (Permission denied): /square/7
+<a id="__codelineno-13-8" name="__codelineno-13-8"></a>Traceback (most recent call last):
+<a id="__codelineno-13-9" name="__codelineno-13-9"></a>  ...
+<a id="__codelineno-13-10" name="__codelineno-13-10"></a>  File "/home/claude/django-sept-2026/examples/24-lifecycle/calc/middleware.py", line 38, in process_view
+<a id="__codelineno-13-11" name="__codelineno-13-11"></a>    raise PermissionDenied("access blocked")
+<a id="__codelineno-13-12" name="__codelineno-13-12"></a>django.core.exceptions.PermissionDenied: access blocked
+<a id="__codelineno-13-13" name="__codelineno-13-13"></a>7. Logger, after (code 403)
+<a id="__codelineno-13-14" name="__codelineno-13-14"></a>[27/Sep/2026 19:38:42] "GET /square/7?block HTTP/1.1" 403 443
+</code></pre></div></td></tr></table></div>
+<p>De middleware [Block] heeft in <strong><em>[process_view]</em></strong> een exception opgeworpen: noch de <strong><em>[process_view]</em></strong> van [Timer] noch de view is aangeroepen. De exception is niet door <strong><em>[process_exception]</em></strong> gegaan (ze is niet afkomstig van de view): <em>[Django]</em> heeft haar omgezet in een response via de view <strong><em>[handler403]</em></strong> en haar daarna samen met de callstack in het log geschreven (een exception <strong><em>[PermissionDenied]</em></strong> is een clientfout, die <em>[Django]</em> desondanks op deze manier logt, op het niveau „warning”). De response is door de tweede helft van de middleware [Logger] gegaan. Het signaal <strong><em>[request_finished]</em></strong> is verzonden, maar toonde niets, omdat de meting niet was gestart. Een parameter die geen geheel getal is, <strong><em>[/square/abc]</em></strong>:</p>
+<p><img src="images/10000000000002BE000000BF9C4A2CB1.png" width="428" height="116" style="width:11.322cm;height:3.08cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BE000000BF9C4A2CB1.png" /></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-14-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-14-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-14-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-14-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-14-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-14-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-14-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-14-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-14-10">10</a></span>
+<span class="normal"><a href="#__codelineno-14-11">11</a></span>
+<span class="normal"><a href="#__codelineno-14-12">12</a></span>
+<span class="normal"><a href="#__codelineno-14-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a>--- GET /square/abc
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a>0. signal request_started
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a>1. Logger, before (before the routing)
+<a id="__codelineno-14-4" name="__codelineno-14-4"></a>2. IntegerConverter, the routing (received value: "abc")
+<a id="__codelineno-14-5" name="__codelineno-14-5"></a>3. Block, process_view (route: square)
+<a id="__codelineno-14-6" name="__codelineno-14-6"></a>4. Timer, process_view (before the view)
+<a id="__codelineno-14-7" name="__codelineno-14-7"></a>5. view square(None)
+<a id="__codelineno-14-8" name="__codelineno-14-8"></a>x. ErrorPage, process_exception (HTTP 400)
+<a id="__codelineno-14-9" name="__codelineno-14-9"></a>6. Timer, after the view (code 400)
+<a id="__codelineno-14-10" name="__codelineno-14-10"></a>7. Logger, after (code 400)
+<a id="__codelineno-14-11" name="__codelineno-14-11"></a>Bad Request: /square/abc
+<a id="__codelineno-14-12" name="__codelineno-14-12"></a>[27/Sep/2026 19:38:42] "GET /square/abc HTTP/1.1" 400 441
+<a id="__codelineno-14-13" name="__codelineno-14-13"></a>8. signal request_finished (end, 1 ms)
+</code></pre></div></td></tr></table></div>
+<p>Ditmaal is de view wel aangeroepen—<strong><em>[None]</em></strong>—en het was de view die de 400-fout opwierp; <strong><em>[process_exception]</em></strong> heeft die als pagina weergegeven. <em>[Django]</em> heeft de 400-response toch in zijn log vastgelegd (<strong><em>[Bad Request: /square/abc]</em></strong>). Een „onverwachte” fout, <strong><em>[/square/13]</em></strong>:</p>
+<p><img src="images/10000000000002BE000000BFD0602ACF.png" width="428" height="116" style="width:11.322cm;height:3.08cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BE000000BFD0602ACF.png" /></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-15-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-15-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-15-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-15-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-15-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-15-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-15-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-15-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-15-10">10</a></span>
+<span class="normal"><a href="#__codelineno-15-11">11</a></span>
+<span class="normal"><a href="#__codelineno-15-12">12</a></span>
+<span class="normal"><a href="#__codelineno-15-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a>--- GET /square/13
+<a id="__codelineno-15-2" name="__codelineno-15-2"></a>0. signal request_started
+<a id="__codelineno-15-3" name="__codelineno-15-3"></a>1. Logger, before (before the routing)
+<a id="__codelineno-15-4" name="__codelineno-15-4"></a>2. IntegerConverter, the routing (received value: "13")
+<a id="__codelineno-15-5" name="__codelineno-15-5"></a>3. Block, process_view (route: square)
+<a id="__codelineno-15-6" name="__codelineno-15-6"></a>4. Timer, process_view (before the view)
+<a id="__codelineno-15-7" name="__codelineno-15-7"></a>5. view square(13)
+<a id="__codelineno-15-8" name="__codelineno-15-8"></a>x. ErrorPage, process_exception (DomainError: 13 brings bad luck)
+<a id="__codelineno-15-9" name="__codelineno-15-9"></a>6. Timer, after the view (code 500)
+<a id="__codelineno-15-10" name="__codelineno-15-10"></a>7. Logger, after (code 500)
+<a id="__codelineno-15-11" name="__codelineno-15-11"></a>Internal Server Error: /square/13
+<a id="__codelineno-15-12" name="__codelineno-15-12"></a>[27/Sep/2026 19:38:42] "GET /square/13 HTTP/1.1" 500 451
+<a id="__codelineno-15-13" name="__codelineno-15-13"></a>8. signal request_finished (end, 1 ms)
+</code></pre></div></td></tr></table></div>
+<p>De exception is afgehandeld door onze middleware: de gebruiker ziet de „eigen” foutpagina, niet de gedetailleerde pagina, ook al is de debugmodus ingeschakeld. Ten slotte een URL die met geen enkele route overeenkomt, <strong><em>[/unknown]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span>
+<span class="normal"><a href="#__codelineno-16-2">2</a></span>
+<span class="normal"><a href="#__codelineno-16-3">3</a></span>
+<span class="normal"><a href="#__codelineno-16-4">4</a></span>
+<span class="normal"><a href="#__codelineno-16-5">5</a></span>
+<span class="normal"><a href="#__codelineno-16-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a>--- GET /unknown
+<a id="__codelineno-16-2" name="__codelineno-16-2"></a>0. signal request_started
+<a id="__codelineno-16-3" name="__codelineno-16-3"></a>1. Logger, before (before the routing)
+<a id="__codelineno-16-4" name="__codelineno-16-4"></a>7. Logger, after (code 404)
+<a id="__codelineno-16-5" name="__codelineno-16-5"></a>Not Found: /unknown
+<a id="__codelineno-16-6" name="__codelineno-16-6"></a>[27/Sep/2026 19:38:43] "GET /unknown HTTP/1.1" 404 2282
+</code></pre></div></td></tr></table></div>
+<p>De routing is mislukt: geen <strong><em>[process_view]</em></strong>, geen view. In debugmodus is de 404-pagina de detailpagina van <em>[Django]</em> (voorbeeld 02). Laten we het voorbeeld omschakelen naar productiemodus (<strong><em>[DEBUG = False]</em></strong> in het bestand <strong><em>[config/settings.py]</em></strong>); we moeten de server dan starten met <strong><em>[python manage.py runserver --insecure]</em></strong> zodat hij de statische bestanden blijft aanbieden (voorbeeld 15):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a>curl http://localhost:8000/unknown
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-18-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-18-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-18-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-18-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-18-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-18-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-18-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-18-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-18-10">10</a></span>
+<span class="normal"><a href="#__codelineno-18-11">11</a></span>
+<span class="normal"><a href="#__codelineno-18-12">12</a></span>
+<span class="normal"><a href="#__codelineno-18-13">13</a></span>
+<span class="normal"><a href="#__codelineno-18-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a>...
+<a id="__codelineno-18-2" name="__codelineno-18-2"></a>&lt;body&gt;
+<a id="__codelineno-18-3" name="__codelineno-18-3"></a>  &lt;div class="container py-3"&gt;
+<a id="__codelineno-18-4" name="__codelineno-18-4"></a>
+<a id="__codelineno-18-5" name="__codelineno-18-5"></a>  &lt;div class="alert alert-danger"&gt;
+<a id="__codelineno-18-6" name="__codelineno-18-6"></a>    &lt;h1 class="h4"&gt;Error 404&lt;/h1&gt;
+<a id="__codelineno-18-7" name="__codelineno-18-7"></a>    &lt;p class="mb-0"&gt;
+<a id="__codelineno-18-8" name="__codelineno-18-8"></a>      Page not found.
+<a id="__codelineno-18-9" name="__codelineno-18-9"></a>    &lt;/p&gt;
+<a id="__codelineno-18-10" name="__codelineno-18-10"></a>  &lt;/div&gt;
+<a id="__codelineno-18-11" name="__codelineno-18-11"></a>
+<a id="__codelineno-18-12" name="__codelineno-18-12"></a>  &lt;/div&gt;
+<a id="__codelineno-18-13" name="__codelineno-18-13"></a>&lt;/body&gt;
+<a id="__codelineno-18-14" name="__codelineno-18-14"></a>...
+</code></pre></div></td></tr></table></div>
+<p>De 404-pagina is nu onze eigen pagina, gegenereerd door de view <strong><em>[handler404]</em></strong> (de console toont <strong><em>[x. view of the error page 404]</em></strong>).</p>
+<p>Laten we de belangrijkste punten samenvatten. Middleware is de juiste plaats voor controles die voor veel views gelden (is de gebruiker ingelogd? Heeft hij toestemming om deze view te openen?), en decorators zijn bedoeld voor controles die slechts voor enkele views gelden: authenticatie zal daarop steunen, zoals we in het volgende hoofdstuk zullen zien. <strong><em>[process_exception]</em></strong> en de foutviews zorgen ervoor dat de gebruiker nooit een technische pagina te zien krijgt, wat voor fout er ook optreedt: de casus maakt hier gebruik van.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze tutorial, geschreven door de AI <strong>Claude</strong> van Anthropic in opdracht van <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
